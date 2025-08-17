@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>District Complaint and Request</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+      background: #f4f6f9;
+    }
+    h1 {
+      text-align: center;
+      color: #2c3e50;
+    }
+    form {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      max-width: 400px;
+      margin: auto;
+      box-shadow: 0px 2px 6px rgba(0,0,0,0.2);
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+    }
+    input, select, button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    button {
+      background: #27573b;
+      color: rgb(196, 19, 19);
+      border: none;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+    button:hover {
+      background: #375e47;
+    }
+    .schedule-list {
+      margin-top: 30px;
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+      box-shadow: 0px 2px 6px rgba(0,0,0,0.2);
+    }
+  </style>
+</head>
+<body>
+  <h1>District Complaint and Request</h1>
+
+  <form id="registrationForm">
+    <label>Full Name:</label>
+    <input type="text" id="name" required>
+
+    <label>Concern:</label>
+    <select id="concert" required>
+      <option value="">-- Select Concern --</option>
+      <option value="Complaint">Complaint</option>
+      <option value="Request">Request</option>
+    </select>
+
+    <label>Date:</label>
+    <input type="date" id="date" required>
+
+    <label>Time:</label>
+    <input type="time" id="time" required>
+
+    <button type="submit">Concern</button>
+  </form>
+
+  <div class="schedule-list">
+    <h3>Scheduled Customer</h3>
+    <ul id="schedule"></ul>
+  </div>
+
+  <script>
+    const form = document.getElementById("registrationForm");
+    const scheduleList = document.getElementById("schedule");
+
+    form.addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const name = document.getElementById("name").value;
+      const department = document.getElementById("department").value;
+      const date = document.getElementById("date").value;
+      const time = document.getElementById("time").value;
+
+      // Add to schedule list
+      const li = document.createElement("li");
+      li.textContent = `${name} - ${concern} | ${date} at ${time}`;
+      scheduleList.appendChild(li);
+
+      form.reset();
+    });
+  </script>
+</body>
+</html>
